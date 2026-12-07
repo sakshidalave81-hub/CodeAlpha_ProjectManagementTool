@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planify | Project Management</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">P</span> Planify</div>
+    <div id="user-area"></div>
+  </header>
+  <main class="container">
+    <section id="auth-view" class="auth-layout">
+      <div class="welcome">
+        <p class="eyebrow">WORK BETTER TOGETHER</p>
+        <h1>Make every project<br><span>move forward.</span></h1>
+        <p>Plan tasks, share responsibilities and keep your team on track — all in one place.</p>
+        <div class="mini-stats"><div><b>01</b><small>Plan</small></div><div><b>02</b><small>Collaborate</small></div><div><b>03</b><small>Complete</small></div></div>
+      </div>
+      <div class="auth-card">
+        <div class="tabs"><button class="tab active" data-mode="login">Login</button><button class="tab" data-mode="register">Register</button></div>
+        <h2 id="auth-title">Welcome back</h2><p class="muted" id="auth-subtitle">Log in to continue to your workspace.</p>
+        <form id="auth-form">
+          <label id="name-label" class="hidden">Full name<input id="name" autocomplete="name"></label>
+          <label>Email address<input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+          <label>Password<input id="password" type="password" required minlength="6" placeholder="At least 6 characters"></label>
+          <button class="primary full" id="auth-submit">Login</button>
+        </form>
+        <p id="auth-message" class="message"></p>
+      </div>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <div class="page-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Projects</h1><p class="muted">Organize work and make progress together.</p></div><button class="primary" id="new-project-btn">+ New project</button></div>
+      <div id="project-list" class="project-grid"></div>
+      <section id="project-detail" class="hidden">
+        <div class="detail-heading"><button class="back-btn" id="back-btn">← Projects</button><div><h2 id="project-title"></h2><p id="project-description" class="muted"></p></div></div>
+        <div class="toolbar"><div><h3>Task board</h3><p class="muted">Move each task as work progresses.</p></div><button class="primary" id="new-task-btn">+ Add task</button></div>
+        <div id="board" class="board">
+          <div class="column"><h4>To Do <span id="count-todo">0</span></h4><div id="todo-list" class="task-list"></div></div>
+          <div class="column"><h4>In Progress <span id="count-progress">0</span></h4><div id="progress-list" class="task-list"></div></div>
+          <div class="column"><h4>Completed <span id="count-completed">0</span></h4><div id="completed-list" class="task-list"></div></div>
+        </div>
+        <div class="members-row"><div><h3>Project members</h3><div id="member-list"></div></div><div class="add-member"><label for="member-select">Add member</label><select id="member-select"></select><button class="secondary" id="add-member-btn">Add</button></div></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="project-dialog">
+    <form method="dialog" id="project-form"><div class="dialog-head"><h2>Create project</h2><button class="close" value="cancel">×</button></div>
+      <label>Project name<input id="project-name" required maxlength="80" placeholder="e.g. College Website"></label>
+      <label>Description<textarea id="project-desc" rows="3" placeholder="What is this project about?"></textarea></label>
+      <button class="primary full" value="default">Create project</button>
+    </form>
+  </dialog>
+  <dialog id="task-dialog">
+    <form method="dialog" id="task-form"><div class="dialog-head"><h2>Add task</h2><button class="close" value="cancel">×</button></div>
+      <label>Task title<input id="task-title" required maxlength="100" placeholder="e.g. Design homepage"></label>
+      <label>Description<textarea id="task-desc" rows="3" placeholder="Task details"></textarea></label>
+      <label>Assign to<select id="task-assignee"><option value="">Unassigned</option></select></label>
+      <label>Due date<input id="task-due" type="date"></label>
+      <button class="primary full" value="default">Add task</button>
+    </form>
+  </dialog>
+  <dialog id="comments-dialog">
+    <div class="dialog-head"><h2 id="comments-title">Task discussion</h2><button class="close" id="close-comments">×</button></div>
+    <div id="comments-list" class="comments-list"></div>
+    <form id="comment-form"><input id="comment-input" placeholder="Write a comment..." required><button class="primary">Send</button></form>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
